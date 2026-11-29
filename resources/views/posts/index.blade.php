@@ -15,20 +15,20 @@
         </div>
 
 
-        
+
         {{-- Right side --}}
         <div class=" hidden w-[60rem] lg:flex lg:flex-col pt-4 ">
 
             <div class="flex flex-row text-sm gap-2">
 
                 <div class="mr-5">
-                    <a href="">
+                    <a href="{{ route('user.profile',Auth::user()->username) }}">
                         <img src="{{ Auth::user()->image }}" alt="{{ auth()->user()->username }}"
                             class="border border-gray-300 rounded-full h-12 w-12 ">
                     </a>
                 </div>
                 <div class="flex flex-col ">
-                    <a href="" class="font-bold">{{ auth()->user()->username }}</a>
+                    <a href="{{ route('user.profile',Auth::user()->username) }}" class="font-bold">{{ auth()->user()->username }}</a>
                     <div class=" text-gray-500 text-sm ">
                         {{ auth()->user()->name }}
                     </div>
@@ -37,25 +37,25 @@
 
             <div class="mt-5">
                 <h3 class=" text-gray-500 font-bold">
-                    {{__('Suggestion for you')}}
+                    {{ __('Suggestion for you') }}
                 </h3>
                 <ul>
-                    @foreach ($suggestedusers as $suggested )
-                    <li class="flex flex-row my-5 text-sm justify-items-center gap-2">
-                        <div class="mr-5">
-                            <a href="">
-                                <img src="{{$suggested->image}}" class=" rounded-full h-9 w-9 border border-gray-300">
-                            </a>
-                        </div>
-                        <div class="flex flex-col grow">
-                            <a href="" class=" text-blake font-bold ">{{$suggested->username}}</a>
-                            <div class="text-gray-500 text-sm">
-                                {{$suggested->name}}
+                    @foreach ($suggestedusers as $suggested)
+                        <li class="flex flex-row my-5 text-sm justify-items-center gap-2">
+                            <div class="mr-5">
+                                <a href="{{route('user.profile',$suggested->username)}}">
+                                    <img src="{{ $suggested->image }}"
+                                        class=" rounded-full h-9 w-9 border border-gray-300">
+                                </a>
                             </div>
+                            <div class="flex flex-col grow">
+                                <a href="{{route('user.profile',$suggested->username)}}" class=" text-blake font-bold ">{{ $suggested->username }}</a>
+                                <div class="text-gray-500 text-sm">
+                                    {{ $suggested->name }}
+                                </div>
 
-                        </div>
-                    </li>
-
+                            </div>
+                        </li>
                     @endforeach
                 </ul>
             </div>
