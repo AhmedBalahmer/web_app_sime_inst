@@ -3,7 +3,8 @@
     {{-- Header  --}}
     <div class="card-header gap-2">
 
-        <img src="{{ $post->owner->image }}" class="w-9 h-9 rounded-full">
+        <img src="{{ Str::startsWith($post->owner->image, 'https') ? $post->owner->image : asset('storage/' . $post->owner->image) }}"
+            class="w-9 h-9 rounded-full">
         <a href="" class="font-bold">{{ $post->owner->username }}</a>
     </div>
 

@@ -40,7 +40,8 @@
                             class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
                             {{-- <div>{{ Auth::user()->name }}</div> --}}
                             <div>
-                                <img src="{{ auth()->user()->image }}" class="h-6 w-6 rounded-full">
+                                <img src="{{ Str::startsWith(auth()->user()->image, 'https') ? auth()->user()->image : asset('storage/' . auth()->user()->image) }}"
+                                    class="h-6 w-6 rounded-full">
                             </div>
 
 
@@ -52,7 +53,7 @@
                             {{ __('security') }}
                         </x-dropdown-link>
 
-                        <x-dropdown-link :href="route('user.profile',auth()->user()->username)">
+                        <x-dropdown-link :href="route('user.profile', auth()->user()->username)">
                             {{ __('Profile') }}
                         </x-dropdown-link>
 

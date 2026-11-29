@@ -5,7 +5,8 @@
         {{-- image user --}}
         <div class=" px-4 col-span-1 order-1">
 
-            <img src="{{ $user->image }}" alt="{{ $user->name }}"
+            <img src="{{ Str::startsWith($user->image, 'https') ? $user->image : asset('storage/' . $user->image) }}"
+                alt="{{ $user->name }}"
                 class=" rounded-full h-20 w-20 object-cover md:w-40 md:h-40 border border-neutral-300">
         </div>
 
