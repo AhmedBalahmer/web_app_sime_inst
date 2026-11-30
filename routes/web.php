@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
@@ -32,6 +33,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/explore', 'explore')->name('explore');
     });
     Route::post('/post/{post:slug}/comment', [CommentController::class, 'store'])->name('Comment_store');
+    Route::get('/post/{post:slug}/like', LikeController::class)->name('like.post');
 });
 
 require __DIR__ . '/auth.php';
