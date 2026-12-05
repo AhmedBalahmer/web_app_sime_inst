@@ -15,7 +15,9 @@ class PostController extends Controller
      */
     public function index()
     {
-        $posts = Post::all();
+
+        $ids = auth()->user()->following()->wherePivot('confirmed', true)->pluck('users.id')->push(Auth::id());
+        $posts = Post::whereIn('user_id', $ids)->latest()->get();
         $suggested_users = auth()->user()->suggested_users();
         return view('posts.index', ['posts' => $posts, 'suggestedusers' => $suggested_users]);
     }
@@ -95,6 +97,6 @@ class PostController extends Controller
     public function explore()
     {
         $posts = Post::whereRelation('owner', 'private_account', '=', 0)->whereNot('user_id', auth()->id())->simplePaginate(12);
-        return view('posts.explore',compact('posts'));
+        return view('posts.explore', compact('posts'));
     }
 }
