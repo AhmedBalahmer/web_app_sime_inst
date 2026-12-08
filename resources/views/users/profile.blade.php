@@ -16,33 +16,38 @@
             <div class="text-3xl mb-2">
                 {{ $user->username }}
             </div>
-            @if ($user->id === auth()->id())
-                <div class="flex space-x-3 items-center">
-                    <a href="/profile"
-                        class="w-50 h-8 flex items-center justify-center text-sm font-semibold px-4 rounded-md border border-neutral-300 hover:bg-neutral-50 transition-colors cursor-pointer">
-                        {{ __('Edit Profile') }}
+            @auth
+
+
+                @if ($user->id === auth()->id())
+                    <div class="flex space-x-3 items-center">
+                        <a href="/profile"
+                            class="w-50 h-8 flex items-center justify-center text-sm font-semibold px-4 rounded-md border border-neutral-300 hover:bg-neutral-50 transition-colors cursor-pointer">
+                            {{ __('Edit Profile') }}
+                        </a>
+                    </div>
+                @elseif (auth()->user()->isFollowing($user))
+                    <a href="{{ route('unfollow', $user->username) }}"
+                        class="w-30 bg-red-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
+                        {{ __('UnFollow') }}
                     </a>
-                </div>
-            @elseif (auth()->user()->isFollowing($user))
-                <a href="{{ route('unfollow', $user->username) }}"
-                    class="w-30 bg-red-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
-                    {{ __('UnFollow') }}
-                </a>
-            @elseif (auth()->user()->isPending($user))
-                <span
-                    class="w-30 bg-gray-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
-                    {{ __('Pending') }}
-                </span>
-            @else
-                <a href="{{ route('follow', $user->username) }}"
-                    class="w-30 bg-blue-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
-                    {{ __('Follow') }}
-                </a>
-            @endif
+                @elseif (auth()->user()->isPending($user))
+                    <span
+                        class="w-30 bg-gray-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
+                        {{ __('Pending') }}
+                    </span>
+                @else
+                    <a href="{{ route('follow', $user->username) }}"
+                        class="w-30 bg-blue-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
+                        {{ __('Follow') }}
+                    </a>
+                @endif
+            @endauth
 
             @guest
                 <div>
-                    <a href="/login" class="w-30 bg:blue-400 text-white px-3 py-1 rounded text-center mt-2">
+                    <a href="/login"
+                        class="w-30 bg-blue-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
                         {{ __('follow') }}</a>
                 </div>
             @endguest

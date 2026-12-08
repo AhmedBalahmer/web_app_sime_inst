@@ -21,6 +21,18 @@
             <!-- Settings Dropdown -->
             <div class="hidden md:flex md:flex-row space-x-3 items-center justify-center">
 
+                @guest
+                    <div class="hidden md:flex md:items-center md:space-x-2">
+                        <div class="space-x-3 text-[1.6rem] mr-5 leading-5">
+                            <a href="/login"
+                                class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest mr-2">{{ __('Login') }}</a>
+
+                            <a href="/register"
+                                class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest mr-2">{{ __('Register') }}</a>
+                        </div>
+                    </div>
+                @endguest
+
                 @auth
                     <a href="{{ route('home_page') }}" class="text-[1.6rem] rtl:ml-3">
                         {!! url()->current() == route('home_page')
@@ -31,46 +43,54 @@
                     <a href="{{ route('explore') }}" class="text-[1.6rem] rtl:ml-3">
                         {!! url()->current() == route('explore') ? '<i class="bx bxs-compass"></i>' : '<i class="bx bx-compass"></i>' !!}
                     </a>
-                @endauth
+
+                    <a href="{{ route('create_post') }}" class="text-[1.6rem] rtl:ml-3">
+                        {!! url()->current() == route('create_post')
+                            ? '<i class="bx bxs-message-square-add text-[1.6rem]"></i>'
+                            : '<i class="bx bx-message-square-add text-[1.6rem]"></i>' !!}
+                    </a>
 
 
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button
-                            class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            {{-- <div>{{ Auth::user()->name }}</div> --}}
-                            <div>
-                                <img src="{{ Str::startsWith(auth()->user()->image, 'https') ? auth()->user()->image : asset('storage/' . auth()->user()->image) }}"
-                                    class="h-6 w-6 rounded-full">
-                            </div>
+
+                    <x-dropdown align="right" width="48">
+
+                        <x-slot name="trigger">
+                            <button
+                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
+                                {{-- <div>{{ Auth::user()->name }}</div> --}}
+                                <div>
+                                    <img src="{{ Str::startsWith(auth()->user()->image, 'https') ? auth()->user()->image : asset('storage/' . auth()->user()->image) }}"
+                                        class="h-6 w-6 rounded-full">
+                                </div>
 
 
-                        </button>
-                    </x-slot>
+                            </button>
+                        </x-slot>
 
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('security') }}
-                        </x-dropdown-link>
-
-                        <x-dropdown-link :href="route('user.profile', auth()->user()->username)">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
-
-
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
+                        <x-slot name="content">
+                            <x-dropdown-link :href="route('profile.edit')">
+                                {{ __('security') }}
                             </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
+
+                            <x-dropdown-link :href="route('user.profile', auth()->user()->username)">
+                                {{ __('Profile') }}
+                            </x-dropdown-link>
+
+
+                            <!-- Authentication -->
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+
+                                <x-dropdown-link :href="route('logout')"
+                                    onclick="event.preventDefault();
+                                                this.closest('form').submit();">
+                                    {{ __('Log Out') }}
+                                </x-dropdown-link>
+                            </form>
+                        </x-slot>
+                    </x-dropdown>
+                </div>
+            @endauth
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
@@ -98,27 +118,42 @@
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
+            @auth
 
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
 
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
+                <div class="px-4">
+                    <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                    <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                </div>
 
-                    <x-responsive-nav-link :href="route('logout')"
-                        onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
+                <div class="mt-3 space-y-1">
+                    <x-responsive-nav-link :href="route('profile.edit')">
+                        {{ __('Security') }}
                     </x-responsive-nav-link>
-                </form>
-            </div>
+
+                    <x-responsive-nav-link :href="route('user.profile', Auth::user()->username)">
+                        {{ __('Profile') }}
+                    </x-responsive-nav-link>
+
+
+
+                    <x-responsive-nav-link :href="route('create_post')">
+                        {{ __('New Post') }}
+                    </x-responsive-nav-link>
+
+
+                    <!-- Authentication -->
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+
+                        <x-responsive-nav-link :href="route('logout')"
+                            onclick="event.preventDefault();
+                                        this.closest('form').submit();">
+                            {{ __('Log Out') }}
+                        </x-responsive-nav-link>
+                    </form>
+                </div>
+            @endauth
         </div>
     </div>
 </nav>

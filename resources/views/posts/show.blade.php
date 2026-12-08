@@ -18,12 +18,12 @@
                             {{ $post->owner->username }}
                         </a>
                     </div>
-                    @if ($post->owner->id === auth()->id())
+                    @can('update', $post)
                         <a href="{{ route('get_update_post', $post->slug) }}">
                             <i class='bx bx-message-square-edit'></i>
                         </a>
-                        <form id="delete-post-form-{{ $post->id }}"
-                            action="{{ route('post.destroy', $post->slug) }}" method="POST" class="inline">
+                        <form id="delete-post-form-{{ $post->id }}" action="{{ route('post.destroy', $post->slug) }}"
+                            method="POST" class="inline">
                             @csrf
                             @method('DELETE')
                             <button type="button" class="text-red-600" onclick="confirmDelete({{ $post->id }})">
@@ -31,16 +31,23 @@
                             </button>
 
                         </form>
-                    @elseif (auth()->user()->isFollowing($post->owner))
-                        <a href="{{ route('unfollow', $post->owner->username) }}"
-                            class="w-30 text-sm font-bold cursor-pointer text-red-500 py-1 px-3 rounded text-center">{{ __('Unfollow') }}</a>
-                    @elseif (auth()->user()->isPending($post->owner))
-                        <span
-                            class="w-30 text-sm font-bold text-center bg-gray-400 text-white rounded cursor-pointer py-1 px-3 ">{{ __('pending') }}</span>
-                    @else
-                        <a href="{{ route('follow', $post->owner->username) }}"
-                            class="w-30 text-sm font-bold cursor-pointer text-center rounded text-blue-500 py-1 px-3 ">{{ __('Follow') }} </a>
-                    @endif
+                    @endcan
+
+                    @cannot('update', $post)
+
+
+                        @if (auth()->user()->isFollowing($post->owner))
+                            <a href="{{ route('unfollow', $post->owner->username) }}"
+                                class="w-30 text-sm font-bold cursor-pointer text-red-500 py-1 px-3 rounded text-center">{{ __('Unfollow') }}</a>
+                        @elseif (auth()->user()->isPending($post->owner))
+                            <span
+                                class="w-30 text-sm font-bold text-center bg-gray-400 text-white rounded cursor-pointer py-1 px-3 ">{{ __('pending') }}</span>
+                        @else
+                            <a href="{{ route('follow', $post->owner->username) }}"
+                                class="w-30 text-sm font-bold cursor-pointer text-center rounded text-blue-500 py-1 px-3 ">{{ __('Follow') }}
+                            </a>
+                        @endif
+                    @endcannot
 
                 </div>
             </div>
