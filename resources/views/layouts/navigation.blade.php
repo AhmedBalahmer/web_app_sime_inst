@@ -135,8 +135,6 @@
                         {{ __('Profile') }}
                     </x-responsive-nav-link>
 
-
-
                     <x-responsive-nav-link :href="route('create_post')">
                         {{ __('New Post') }}
                     </x-responsive-nav-link>

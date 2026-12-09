@@ -22,7 +22,7 @@
             <div role="alert"
                 class="{{ session('status') ? '' : 'hidden' }} w-50 p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg absolute right-10 shadow shadow-neutral-200  ">
 
-                <span class="font-medium">{{session('status')}}</span>
+                <span class="font-medium">{{ session('status') }}</span>
             </div>
 
             <div class="flex flex-row text-sm gap-2">
@@ -70,6 +70,9 @@
                     @endforeach
                 </ul>
             </div>
+
+            {{-- <livewire:counter /> --}}
+
 
 
         </div>
