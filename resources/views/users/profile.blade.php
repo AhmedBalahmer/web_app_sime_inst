@@ -26,21 +26,8 @@
                             {{ __('Edit Profile') }}
                         </a>
                     </div>
-                @elseif (auth()->user()->isFollowing($user))
-                    <a href="{{ route('unfollow', $user->username) }}"
-                        class="w-30 bg-red-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
-                        {{ __('UnFollow') }}
-                    </a>
-                @elseif (auth()->user()->isPending($user))
-                    <span
-                        class="w-30 bg-gray-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
-                        {{ __('Pending') }}
-                    </span>
                 @else
-                    <a href="{{ route('follow', $user->username) }}"
-                        class="w-30 bg-blue-400 text-white font-bold py-1 px-3 text-center rounded cursor-pointer self-start">
-                        {{ __('Follow') }}
-                    </a>
+                    <livewire:followbutton :userFriend="$user" showbg="true" classes="text-white" />
                 @endif
             @endauth
 

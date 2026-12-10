@@ -34,19 +34,7 @@
                     @endcan
 
                     @cannot('update', $post)
-
-
-                        @if (auth()->user()->isFollowing($post->owner))
-                            <a href="{{ route('unfollow', $post->owner->username) }}"
-                                class="w-30 text-sm font-bold cursor-pointer text-red-500 py-1 px-3 rounded text-center">{{ __('Unfollow') }}</a>
-                        @elseif (auth()->user()->isPending($post->owner))
-                            <span
-                                class="w-30 text-sm font-bold text-center bg-gray-400 text-white rounded cursor-pointer py-1 px-3 ">{{ __('pending') }}</span>
-                        @else
-                            <a href="{{ route('follow', $post->owner->username) }}"
-                                class="w-30 text-sm font-bold cursor-pointer text-center rounded text-blue-500 py-1 px-3 ">{{ __('Follow') }}
-                            </a>
-                        @endif
+                        <livewire:followbutton :userFriend="$post->owner" />
                     @endcannot
 
                 </div>
@@ -100,7 +88,7 @@
                     <i class="bx bx-comment text-3xl hover:text-gray-400 cursor-pointer mr-3"></i>
                 </a>
             </div>
-            <livewire:likedby :post="$post"/>
+            <livewire:likedby :post="$post" />
 
             <div class="border-t p-5">
                 <form action="/post/{{ $post->slug }}/comment" method="POST">

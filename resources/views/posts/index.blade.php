@@ -64,8 +64,7 @@
 
                             </div>
 
-                            <a href="{{ route('follow', $suggested->username) }}"
-                                class=" text-blue-500 font-bold">{{ __('follow') }}</a>
+                            <livewire:followbutton :userFriend="$suggested" classes="bg-gray" />
                         </li>
                     @endforeach
                 </ul>
