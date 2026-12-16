@@ -17,8 +17,6 @@
                 {{ $user->username }}
             </div>
             @auth
-
-
                 @if ($user->id === auth()->id())
                     <div class="flex space-x-3 items-center">
                         <a href="/profile"
@@ -38,9 +36,7 @@
                         {{ __('follow') }}</a>
                 </div>
             @endguest
-
         </div>
-
         {{-- user bio  --}}
 
         <div class="text-md mt-8 px-4 col-span-3 col-start-1 order-3 md:col-start-2 md:order-4 md:mt-0">
@@ -60,28 +56,8 @@
                         {{ $user->posts->count() > 1 ? __('posts') : __('post') }}
                     </span>
                 </li>
-
-
-                <li class="flex flex-col md:flex-row text-center gap-2">
-                    <div class="ltr:md:mr-1 rtl:md:ml-1 font-bold md:font-normal">
-                        {{ $user->follower()->WherePivot('confirmed', true)->get()->count() }}
-                    </div>
-                    <a href="" class="text-neutral-500 md:text-black">
-                        {{ $user->follower()->count() > 1 ? __('followers') : __('follower') }}
-                    </a>
-
-                </li>
-
-                <li class="flex flex-col md:flex-row text-center gap-2">
-                    <div class="ltr:md:mr-1 rtl:md:ml-1 font-bold md:font-normal">
-                        {{ $user->following()->WherePivot('confirmed', true)->get()->count() }}
-                    </div>
-                    <a href="" class="text-neutral-500 md:text-black">
-                        {{ $user->following()->count() > 1 ? __('followers') : __('follower') }}
-                    </a>
-
-                </li>
-
+                <livewire:follower :userId="$user->id" />
+                <livewire:following :userId="$user->id" />
             </ul>
         </div>
     </div>

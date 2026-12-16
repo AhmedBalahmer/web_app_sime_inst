@@ -12,7 +12,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
@@ -37,9 +37,12 @@
         </main> --}}
         <main class="w-full max-w-7xl mx-auto mt-8 px-4">
             {{ $slot }}
+
         </main>
     </div>
+    @livewire('wire-elements-modal')
     @livewireScripts
+
 </body>
 
 </html>

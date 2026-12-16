@@ -70,7 +70,7 @@ class User extends Authenticatable
     }
     public function follower()
     {
-        return $this->belongsToMany(User::class, 'follows', 'following_user_id', 'user_id')->wherePivot('confirmed');
+        return $this->belongsToMany(User::class, 'follows', 'following_user_id', 'user_id')->wherePivot('confirmed',true);
     }
 
     public function suggested_users()
