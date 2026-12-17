@@ -1,9 +1,12 @@
 <?php
 
-use Livewire\Component;
-use Illuminate\Support\Facades\Auth;
+namespace App\Livewire;
 
-new class extends Component {
+use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
+
+class Followbutton extends Component
+{
     public $userFriend;
     public $isFollowing;
     public $isPending;
@@ -25,6 +28,7 @@ new class extends Component {
             $user->unfollow($this->userFriend);
         } elseif (!$this->isPending) {
             $user->follow($this->userFriend);
+            $this->dispatch('toggleFollow');
         }
 
         $this->updatefollowstatus();
@@ -35,19 +39,8 @@ new class extends Component {
         $this->isFollowing = Auth::user()->isFollowing($this->userFriend);
         $this->isPending = Auth::user()->isPending($this->userFriend);
     }
-};
-?>
-
-<div>
-    @if ($isFollowing)
-        <a wire:click="toggle_follow"
-            class="w-30 text-sm font-bold cursor-pointer text-red-500 py-1 px-3 rounded text-center {{ $showbg ? 'bg-red-400' : '' }} {{ $classes }}">{{ __('Unfollow') }}</a>
-    @elseif ($isPending)
-        <span
-            class="w-30 text-sm font-bold text-center bg-gray-400 text-white rounded cursor-pointer py-1 px-3 ">{{ __('pending') }}</span>
-    @else
-        <a wire:click="toggle_follow"
-            class="w-30 text-sm font-bold cursor-pointer text-blue-500 py-1 px-3 rounded text-center {{ $showbg ? 'bg-blue-400' : '' }} {{ $classes }}">{{ __('Follow') }}
-        </a>
-    @endif
-</div>
+    public function render()
+    {
+        return view('livewire.followbutton');
+    }
+}

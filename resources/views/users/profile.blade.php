@@ -62,7 +62,11 @@
         </div>
     </div>
 
-    @if ($user->posts->count() > 0 && (!$user->private_account || auth()->id() == $user->id))
+    @if (
+        $user->posts->count() > 0 &&
+            (!$user->private_account ||
+                auth()->id() == $user->id ||
+                $user->follower()->where('users.id', auth()->id())->where('confirmed', true)->exists()))
 
         <div class="grid grid-cols-3 gap-4 my-5">
             @forelse ($user->posts as $post)
@@ -98,7 +102,7 @@
             @if ($user->private_account && $user->id != auth()->id())
                 {{ __('This account is private follow to see their photos  ') }}
             @else
-                {{ ___('No posts to show') }}
+                {{ __('No posts to show') }}
             @endif
         </div>
 

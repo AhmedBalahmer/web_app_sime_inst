@@ -3,19 +3,8 @@
     <div class="flex flex-row max-w-3xl gap-10 mx-auto">
 
         {{-- left side --}}
-        <div class="w-[30rem] mx-auto lg:w-[95rem]">
 
-            @forelse ($posts as $post)
-                <x-post :post="$post" />
-            @empty
-                <div class="max-w-2xl mx-auto">
-                    {{ __('start following your friends and enjoy ') }}
-                </div>
-            @endforelse
-        </div>
-
-
-
+        <livewire:postslist />
         {{-- Right side --}}
         <div class=" hidden w-[60rem] lg:flex lg:flex-col pt-4 ">
 
@@ -48,7 +37,7 @@
                 </h3>
                 <ul>
                     @foreach ($suggestedusers as $suggested)
-                        <li class="flex flex-row my-5 text-sm justify-items-center gap-2">
+                        <li class="flex items-center justify-between my-5 text-sm">
                             <div class="mr-5">
                                 <a href="{{ route('user.profile', $suggested->username) }}">
                                     <img src="{{ Str::startsWith($suggested->image, 'https') ? $suggested->image : asset('storage/' . $suggested->image) }}"
