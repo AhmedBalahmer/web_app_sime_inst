@@ -1,18 +1,3 @@
-<?php
-
-use Livewire\Component;
-
-new class extends Component {
-    public $post;
-
-    public function toggle_like()
-    {
-        auth()->user()->likes()->toggle($this->post);
-        $this->dispatch('likeToggled');
-    }
-};
-?>
-
 <div>
     <a wire:click="toggle_like">
         @if ($post->liked(auth()->user()))
@@ -23,3 +8,7 @@ new class extends Component {
 
     </a>
 </div>
+
+
+
+

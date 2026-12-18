@@ -65,7 +65,26 @@
 
                             </x-slot>
                             <x-slot name="content">
-                                <livewire:pending-followers-list/>
+                                <livewire:pending-followers-list />
+                            </x-slot>
+                        </x-dropdown>
+                    </div>
+
+                    <div class="hidden md:block">
+                        <x-dropdown align="right" width="96">
+                            <x-slot name="trigger">
+                                <button class="text-[1.6rem] ltr:mr-2 rtl:ml-2 leading-5">
+                                    <div class="relative">
+                                        <i class="bx bxs-bell">
+
+                                        </i>
+                                        <livewire:notification-count />
+                                    </div>
+                                </button>
+
+                            </x-slot>
+                            <x-slot name="content">
+                                <livewire:notification-dropdown />
                             </x-slot>
                         </x-dropdown>
                     </div>
