@@ -9,7 +9,7 @@ use Livewire\Component;
 class PostsList extends Component
 {
     public $posts = [];
-    protected $listeners = ['toggleFollow' => 'loadPosts'];
+    protected $listeners = ['toggleFollow' => 'loadPosts', 'postCreated' => 'addPostList'];
     public function mount()
     {
         $this->loadPosts();
@@ -20,6 +20,14 @@ class PostsList extends Component
         $ids = Auth::user()->following()->wherePivot('confirmed', true)->get()->pluck('id');
 
         $this->posts = Post::whereIn('user_id', $ids)->latest()->get();
+    }
+
+    public function addPostList($postid)
+    {
+        $post = Post::find($postid);
+        if ($postid) {
+            $this->posts->prepend($post);
+        }
     }
     public function render()
     {
