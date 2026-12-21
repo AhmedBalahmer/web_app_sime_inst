@@ -37,7 +37,7 @@
                 </h3>
                 <ul>
                     @foreach ($suggestedusers as $suggested)
-                        <li class="flex items-center justify-between my-5 text-sm">
+                        <li class="flex items-center justify-between my-5 text-sm gap-2">
                             <div class="mr-5">
                                 <a href="{{ route('user.profile', $suggested->username) }}">
                                     <img src="{{ Str::startsWith($suggested->image, 'https') ? $suggested->image : asset('storage/' . $suggested->image) }}"

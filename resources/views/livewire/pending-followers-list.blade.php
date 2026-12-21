@@ -25,7 +25,7 @@
             </li>
         @empty
             <li class="w-full  p-3 text-center text-sm text-gray-500">
-                {{ __(' There are no pending Request') }}
+                {{ __('There are no pending Request') }}
             </li>
         @endforelse
 
